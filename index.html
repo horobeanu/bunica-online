@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunica Online — o bunică virtuală pentru browserul tău</title>
+  <meta name="description" content="Extensie gratuită pentru Chrome și Firefox: o bunică stă în colțul ecranului și îți comentează viața pe internet. Fără reclame, fără conturi, nimic nu pleacă din browserul tău.">
+  <link rel="canonical" href="https://horobeanu.github.io/bunica-online/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="theme-color" content="#FFF8EE">
+  <!-- previzualizarea linkului pe WhatsApp, Facebook, Messenger etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://horobeanu.github.io/bunica-online/">
+  <meta property="og:site_name" content="Bunica Online">
+  <meta property="og:title" content="Bunica Online · Grandma Online">
+  <meta property="og:description" content="O bunică virtuală care îți comentează viața pe internet. Te întreabă și dacă ai mâncat. Gratuită, pentru Chrome și Firefox.">
+  <meta property="og:image" content="https://horobeanu.github.io/bunica-online/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bunica Online: o bunică desenată în colțul ecranului, cu un balon de vorbă">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --bg: #FFF8EE; --card: #FFFFFF; --line: #F0D9BF; --soft: #F7E8D5; --cream: #F3E7D6;
+      --text: #3B2A20; --muted: #7C5B47; --accent: #A4524A; --accent-2: #C8735F; --ring: #E9B98C;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* antet */
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; font-size: 17px; }
+    .brand svg { width: 36px; height: 36px; }
+    .lang { display: inline-flex; border: 1px solid var(--ring); border-radius: 999px; overflow: hidden; background: #fff; }
+    .lang button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+    /* prima secțiune */
+    .hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: 44px; align-items: center; padding-top: 28px; padding-bottom: 56px; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--ring); background: #fff; border-radius: 999px; padding: 4px 12px; }
+    h1 { font-size: clamp(38px, 6vw, 58px); line-height: 1.04; margin: 16px 0 14px; letter-spacing: -.02em; }
+    h1 small { display: block; font-size: .42em; color: var(--muted); font-weight: 700; letter-spacing: 0; margin-top: 8px; }
+    .lead { font-size: 18px; color: #5B4334; margin: 0 0 24px; max-width: 34em; }
+    .stores { display: flex; flex-wrap: wrap; gap: 10px; }
+    .store { display: inline-flex; flex-direction: column; align-items: flex-start; text-decoration: none; border-radius: 12px;
+      padding: 10px 18px; min-width: 196px; border: 1px solid var(--ring); background: #fff; color: var(--accent); line-height: 1.25; transition: transform .15s; }
+    .store b { font-size: 16px; }
+    .store > span { font-size: 12px; color: var(--muted); }
+    .store.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(164,82,74,.28); }
+    .store.primary > span { color: #FCE3D8; }
+    .store:not([aria-disabled="true"]):hover { transform: translateY(-2px); }
+    .store[aria-disabled="true"] { cursor: default; }
+    .store .soon { display: none; }
+    .store[aria-disabled="true"] .soon { display: inline; }
+    .store[aria-disabled="true"] .avail { display: none; }
+    .fine { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
+    .note { font-size: 13.5px; background: var(--soft); border-radius: 10px; padding: 8px 12px; margin: 12px 0 0; color: #5B4334; }
+    .note[hidden] { display: none; }
+
+    /* demo: o fereastră de browser cu bunica în colț */
+    .demo { position: relative; }
+    .win { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 44px rgba(60,30,10,.14); overflow: hidden; height: 400px; }
+    .win-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #FBF3E8; border-bottom: 1px solid var(--line); }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: #E58E7A; }
+    .dots i:nth-child(2) { background: #EFC46B; }
+    .dots i:nth-child(3) { background: #9FC48B; }
+    .url { flex: 1; font-size: 12.5px; color: #6E5646; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .page { padding: 18px; height: calc(100% - 45px); }
+    .sk { background: #F2E9DE; border-radius: 6px; height: 10px; margin: 8px 0; }
+    .sk.w60 { width: 60%; } .sk.w80 { width: 80%; } .sk.w40 { width: 40%; } .sk.w30 { width: 30%; }
+    .sk.title { height: 16px; width: 70%; background: #E8D9C7; }
+    .video { background: #2D2420; border-radius: 10px; height: 150px; display: grid; place-items: center; }
+    .video::after { content: ""; border-left: 22px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; margin-left: 6px; opacity: .9; }
+    .row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F4EBE0; }
+    .thumb { width: 42px; height: 42px; border-radius: 8px; background: linear-gradient(135deg, #F3D7B8, #E9B98C); flex: none; }
+    .row .grow { flex: 1; }
+    .price { font-weight: 800; font-size: 13px; color: var(--text); }
+    .chat { display: flex; flex-direction: column; gap: 8px; }
+    .msg { border-radius: 12px; background: #F2E9DE; height: 34px; }
+    .msg.me { align-self: flex-end; background: #E6EEF9; }
+    .doc { font-size: 14px; line-height: 1.7; }
+    .doc h3 { margin: 0 0 6px; font-size: 15px; }
+    .doc mark { background: #FFE7C2; color: inherit; border-radius: 3px; padding: 0 2px; cursor: help; }
+    .band { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); background: #24335E; color: #fff; font-size: 11.5px; font-weight: 700;
+      border-radius: 999px; padding: 4px 12px; white-space: nowrap; box-shadow: 0 4px 12px rgba(36,51,94,.3); }
+    .band[hidden] { display: none; }
+    .corp-on .page { padding-top: 48px; }
+
+    .granny { position: absolute; right: 16px; bottom: 16px; width: 72px; height: 72px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+      background: radial-gradient(circle at 50% 40%, #FFE9D2, #FBD9B6); box-shadow: 0 0 0 4px #F4D9A6, 0 8px 20px rgba(60,30,10,.22); overflow: hidden; }
+    .granny svg { width: 100%; height: 100%; display: block; }
+    .granny:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .bubble { position: absolute; right: 100px; bottom: 44px; width: min(300px, calc(100% - 130px)); background: #FFF8EE; border: 2px solid var(--ring);
+      border-radius: 16px 16px 4px 16px; padding: 10px 14px; box-shadow: 0 8px 22px rgba(60,30,10,.18); transition: opacity .22s, transform .22s; }
+    .bubble.swap { opacity: 0; transform: translateY(6px); }
+    .b-name { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .b-name svg { width: 11px; height: 11px; }
+    .b-text { font-size: 14.5px; line-height: 1.45; margin-top: 2px; }
+    .costume { display: none; }
+    .corp .costume { display: inline; }
+    .eye { transition: transform .12s ease-out; transform-box: fill-box; transform-origin: center; }
+    .blink .eye { transform: scaleY(.1) !important; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+    .chipbtn { border: 1px solid var(--ring); background: #fff; color: var(--accent); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .chipbtn:hover { background: var(--soft); }
+    .chipbtn[aria-pressed="true"] { background: #24335E; color: #fff; border-color: #24335E; }
+    .chipbtn:focus-visible, .store:focus-visible, .lang button:focus-visible, .cta:focus-visible, .share a:focus-visible, .share button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+
+    /* secțiuni */
+    section.block { padding: 52px 0; }
+    h2 { font-size: clamp(26px, 3.6vw, 34px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+    .card p { margin: 0; font-size: 14.5px; color: #5B4334; line-height: 1.5; }
+    .card .opt { display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+      background: var(--soft); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+    .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+    .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .checks li { position: relative; padding-left: 30px; color: #5B4334; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%;
+      background: #E3F1E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%233F8A55' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+    .duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .coffee { display: flex; gap: 22px; align-items: center; background: linear-gradient(135deg, #FFF1E2, #FDE3CC); border: 1px solid var(--ring); border-radius: 18px; padding: 26px; }
+    .coffee .granny { position: static; flex: none; width: 108px; height: 108px; cursor: default; overflow: visible; }
+    .coffee h2 { font-size: 26px; }
+    .coffee p { margin: 0 0 16px; color: #5B4334; }
+    .cta { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; color: #fff; padding: 11px 20px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 6px 16px rgba(164,82,74,.28); transition: transform .15s; }
+    .cta:hover { transform: translateY(-2px); }
+    .cta svg { width: 20px; height: 20px; }
+    .share { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .share h2 { font-size: 22px; }
+    .share p { margin: 0 0 14px; color: #5B4334; font-size: 15px; }
+    .share .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .share a, .share button { border: 1px solid var(--ring); background: #fff; color: #7C4438; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px;
+      font-weight: 700; text-decoration: none; cursor: pointer; }
+    .share a:hover, .share button:hover { background: var(--soft); }
+    .share button.copy { background: var(--accent); color: #fff; border-color: var(--accent); }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+
+    @media (max-width: 1040px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 10px; }
+      .privacy, .duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .win { height: 440px; }
+      .bubble { right: 96px; bottom: 14px; width: calc(100% - 106px); padding: 9px 11px; }
+      .b-text { font-size: 13.5px; }
+      .store { min-width: 0; flex: 1; }
+      .coffee { flex-direction: column; text-align: center; }
+      .privacy { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .store, .cta, .eye { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- bunica, desenată o singură dată (aceleași forme ca în extensie) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="clip-circle"><circle cx="50" cy="50" r="50"/></clipPath>
+      <symbol id="g-head" viewBox="0 0 100 100">
+        <circle cx="50" cy="15" r="12" fill="#B9BDC6"/>
+        <ellipse cx="50" cy="40" rx="33" ry="24" fill="#C9CCD3"/>
+        <ellipse cx="50" cy="58" rx="27" ry="29" fill="#F3C6A0"/>
+        <circle cx="32" cy="67" r="5.5" fill="#F29A9A" opacity=".9"/>
+        <circle cx="68" cy="67" r="5.5" fill="#F29A9A" opacity=".9"/>
+        <circle cx="38" cy="55" r="8" fill="none" stroke="#5B3A29" stroke-width="3"/>
+        <circle cx="62" cy="55" r="8" fill="none" stroke="#5B3A29" stroke-width="3"/>
+        <path d="M46 54 h8" stroke="#5B3A29" stroke-width="2.5"/>
+        <path d="M32 45 Q38 43 43 45 M57 45 Q62 43 68 45" fill="none" stroke="#9EA3AE" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M41 70 Q50 78 59 70" fill="none" stroke="#A4524A" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="g-mug" viewBox="0 0 100 100">
+        <path d="M75 64 q5 -5 0 -10 M83 64 q5 -5 0 -10" fill="none" stroke="#B9A590" stroke-width="2" stroke-linecap="round"/>
+        <rect x="68" y="72" width="22" height="20" rx="3" fill="#7A4A32" stroke="#3B2A20" stroke-width="2.4"/>
+        <path d="M90 77 q8 0 8 6 q0 6 -8 6" fill="none" stroke="#3B2A20" stroke-width="2.4"/>
+        <rect x="67" y="70" width="24" height="4" rx="2" fill="#FFF8EE" stroke="#3B2A20" stroke-width="2"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path fill="#E24A68" d="M12 21.2c-.3 0-.6-.1-.8-.3C8.4 18.6 2 13.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 5-6.4 10-9.2 12.3-.2.2-.5.3-.8.3z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="#A4524A" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="18" cy="5" r="3" fill="#A4524A"/><circle cx="6" cy="12" r="3" fill="#A4524A"/><circle cx="18" cy="19" r="3" fill="#A4524A"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" fill="#fff"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="wrap top">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#FBE0C3"/><use href="#g-head"/></svg>
+      <span data-i="brand">Bunica Online</span>
+    </a>
+    <div class="lang" role="group" aria-label="Limba / Language">
+      <button type="button" data-lang="ro" aria-pressed="true">RO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="pill" data-i="pill">Extensie gratuită pentru Chrome și Firefox</span>
+        <h1><span data-i="h1">Bunica Online</span><small data-i="h1sub">Stă în colț și se uită. Atât.</small></h1>
+        <p class="lead" data-i="lead">O bunică virtuală stă în colțul ecranului și îți comentează viața pe internet. Se miră de coșul de cumpărături, te trimite la culcare după miezul nopții și te întreabă dacă ai mâncat.</p>
+        <div class="stores" id="stores">
+          <a class="store primary" id="storeChrome" aria-disabled="true">
+            <b data-i="addChrome">Adaugă în Chrome</b>
+            <span><span class="avail">Chrome Web Store</span><span class="soon" data-i="soonChrome">În curând în Chrome Web Store</span></span>
+          </a>
+          <a class="store" id="storeFirefox" aria-disabled="true">
+            <b data-i="addFirefox">Adaugă în Firefox</b>
+            <span><span class="avail">Firefox Add-ons</span><span class="soon" data-i="soonFirefox">În curând în Firefox Add-ons</span></span>
+          </a>
+        </div>
+        <p class="fine" data-i="fine">Gratuită · fără reclame · fără conturi · nimic nu pleacă din browserul tău. Merge și în Edge, Brave și Opera, din Chrome Web Store.</p>
+        <p class="note" id="browserNote" hidden></p>
+      </div>
+
+      <div class="demo">
+        <div class="win" id="win">
+          <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="demoUrl">video.example.com/watch?v=pisici</span></div>
+          <div class="page" id="demoPage" aria-hidden="true"></div>
+          <div class="band" id="demoBand" hidden data-i="band">Corporate Mode · 7 sinergii livrate</div>
+          <div class="bubble" id="demoBubble" role="status" aria-live="polite">
+            <div class="b-name"><span data-i="grandma">Bunica</span><svg aria-hidden="true"><use href="#i-heart"/></svg><svg aria-hidden="true"><use href="#i-share"/></svg></div>
+            <div class="b-text" id="demoText"></div>
+          </div>
+          <button type="button" class="granny" id="demoGranny" aria-label="Împunge-o pe bunica" data-i-label="poke">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g clip-path="url(#clip-circle)">
+                <use href="#g-head"/>
+                <circle class="eye" cx="38" cy="55" r="2.7" fill="#3B2A20"/>
+                <circle class="eye" cx="62" cy="55" r="2.7" fill="#3B2A20"/>
+                <g class="costume">
+                  <path d="M0 100 L0 93 Q14 85 35 83 L50 100 L65 83 Q86 85 100 93 L100 100 Z" fill="#24335E"/>
+                  <path d="M37 83 L50 100 L63 83 Q50 88 37 83 Z" fill="#FFFFFF"/>
+                  <path d="M35 83 L44 93 L40 100 L30 100 Z M65 83 L56 93 L60 100 L70 100 Z" fill="#1A2647"/>
+                  <path d="M47.5 86 L52.5 86 L51.6 89.5 L48.4 89.5 Z" fill="#9E2B25"/>
+                  <path d="M48.4 89.5 L51.6 89.5 L53.5 97 L50 100 L46.5 97 Z" fill="#C0392B"/>
+                  <rect x="66" y="88" width="9" height="7" rx="1.2" fill="#FFFFFF" stroke="#9AA7C7" stroke-width=".8"/>
+                  <rect x="66" y="88" width="9" height="2.4" rx="1" fill="#3D6FD9"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+        <div class="controls">
+          <button type="button" class="chipbtn" id="demoNext" data-i="next">↻ Altă replică</button>
+          <button type="button" class="chipbtn" id="demoCorp" aria-pressed="false" data-i="corpBtn">Corporate Translator</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="ce-face">
+      <div class="wrap">
+        <h2 data-i="featTitle">Ce face bunica</h2>
+        <p class="sub" data-i="featSub">Nu-ți cere nimic. Stă în colț, se uită ce faci și, din când în când, are o vorbă de spus. Ca orice bunică.</p>
+        <div class="grid">
+          <div class="card"><h3 data-i="f1t">Știe pe ce site ești</h3><p data-i="f1">Filmulețe, cumpărături, mailuri, știri, roboți care vorbesc. Bunica are ceva de zis la fiecare, mai ales la două noaptea.</p></div>
+          <div class="card"><h3>Corporate Translator</h3><p data-i="f2">Selectezi un text, dai click dreapta, și „nu știu” devine „revin cu un update”. Sau traduci toată pagina, iar bunica își pune costumul.</p></div>
+          <div class="card"><h3 data-i="f3t">Replica zilei</h3><p data-i="f3">Câte o poveste pentru fiecare zi din an, plus Crăciunul, Paștele, Mărțișorul, 1 Decembrie și o urare de ziua ta.</p></div>
+          <div class="card"><h3 data-i="f4t">Raportul săptămânii</h3><p data-i="f4">Vineri seara îți dă notă pe săptămână: filmulețe, nopți pierdute, pauze făcute. Îl poți salva ca imagine.</p></div>
+          <div class="card"><h3><span data-i="f5t">Butonul care fuge</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f5">Din când în când, un buton „Cumpără” se lasă greu prins. Niciodată pe site-uri de bănci, plăți sau login.</p></div>
+          <div class="card"><h3><span data-i="f6t">Pauze sănătoase</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f6">După aproape o oră fără pauză, te trimite să te miști și să bei un pahar cu apă.</p></div>
+          <div class="card"><h3 data-i="f7t">Te știe pe nume</h3><p data-i="f7">Îi spui cum te cheamă și când e ziua ta. Sau sari peste și rămâi „puiule”.</p></div>
+          <div class="card"><h3 data-i="f8t">Cât de băgăcioasă vrei</h3><p data-i="f8">Cuminte sau agresivă, rar sau des, în orice colț. O pui pe mut pe un site sau o trimiți la somn o oră.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="confidentialitate">
+      <div class="wrap">
+        <div class="privacy">
+          <div>
+            <h2 data-i="privTitle">Ce află bunica despre tine?</h2>
+            <p class="sub" style="margin:0" data-i="privSub">Nimic ce să plece de pe calculatorul tău. Bunica e bârfitoare, dar nu povestește nimănui.</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li data-i="p1">Fără servere, fără conturi, fără reclame, fără statistici.</li>
+              <li data-i="p2">Setările, numele și contoarele pentru raport stau doar în browserul tău.</li>
+              <li data-i="p3">Textul paginii rămâne pe pagină: și traducerea în corporatistă se face local.</li>
+            </ul>
+            <p style="margin:16px 0 0"><a href="privacy.html" data-i="privLink">Citește politica de confidențialitate</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cafea">
+      <div class="wrap duo">
+        <div class="coffee">
+          <div class="granny" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><g clip-path="url(#clip-circle)"><use href="#g-head"/><circle cx="38" cy="55" r="2.7" fill="#3B2A20"/><circle cx="62" cy="55" r="2.7" fill="#3B2A20"/></g><use href="#g-mug"/></svg>
+          </div>
+          <div>
+            <h2 data-i="coffeeTitle">Dă-i bunicii o cafea</h2>
+            <p data-i="coffeeText">Bunica Online e gratuită și fără reclame. Dacă ți-a smuls măcar un zâmbet, o cafea o ajută să coacă replici noi. Și cozonac.</p>
+            <a class="cta" href="https://horobean.gumroad.com/l/bunica-online" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cup"/></svg><span data-i="coffeeCta">Dă-i bunicii o cafea</span></a>
+          </div>
+        </div>
+        <div class="share">
+          <h2 data-i="shareTitle">Trimite-o unui prieten</h2>
+          <p data-i="shareText">Știi pe cineva care stă prea mult pe net? Bunica îi spune ea de la tine să mănânce ceva.</p>
+          <div class="btns">
+            <button type="button" class="copy" id="copyLink" data-i="copy">Copiază linkul</button>
+            <a id="shWa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a id="shFb" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="shMail" data-i="mail">E-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Bunica Online · <a href="privacy.html" data-i="privShort">Confidențialitate</a></span>
+      <!-- Contact: dacă vrei o adresă de e-mail pe pagină, adaug-o aici, de ex. <span>Contact: <a href="mailto:…">…</a></span> -->
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    // Linkurile spre magazine: completează-le când extensia are pagină în magazin.
+    // Gol = butonul arată „În curând”. Chrome dă adresa la prima încărcare (draft), Firefox la trimitere.
+    const STORE = {
+      chrome: '',  // ex. https://chromewebstore.google.com/detail/<id>
+      firefox: '', // ex. https://addons.mozilla.org/firefox/addon/bunica-online/
+    };
+    const SITE = 'https://horobeanu.github.io/bunica-online/';
+
+    const T = {
+      ro: {
+        title: 'Bunica Online — o bunică virtuală pentru browserul tău',
+        brand: 'Bunica Online', pill: 'Extensie gratuită pentru Chrome și Firefox', h1: 'Bunica Online', h1sub: 'Stă în colț și se uită. Atât.',
+        lead: 'O bunică virtuală stă în colțul ecranului și îți comentează viața pe internet. Se miră de coșul de cumpărături, te trimite la culcare după miezul nopții și te întreabă dacă ai mâncat.',
+        addChrome: 'Adaugă în Chrome', addFirefox: 'Adaugă în Firefox', soonChrome: 'În curând în Chrome Web Store', soonFirefox: 'În curând în Firefox Add-ons',
+        fine: 'Gratuită · fără reclame · fără conturi · nimic nu pleacă din browserul tău. Merge și în Edge, Brave și Opera, din Chrome Web Store.',
+        noteMobile: 'Bunica stă pe calculator: deschide pagina în Chrome sau Firefox, pe laptop sau desktop.',
+        noteSafari: 'Pe Safari nu merge. Deschide pagina în Chrome, Edge, Brave sau Firefox.',
+        grandma: 'Bunica', poke: 'Împunge-o pe bunica', next: '↻ Altă replică', corpBtn: 'Corporate Translator', band: 'Corporate Mode · 7 sinergii livrate',
+        featTitle: 'Ce face bunica',
+        featSub: 'Nu-ți cere nimic. Stă în colț, se uită ce faci și, din când în când, are o vorbă de spus. Ca orice bunică.',
+        f1t: 'Știe pe ce site ești', f1: 'Filmulețe, cumpărături, mailuri, știri, roboți care vorbesc. Bunica are ceva de zis la fiecare, mai ales la două noaptea.',
+        f2: 'Selectezi un text, dai click dreapta, și „nu știu” devine „revin cu un update”. Sau traduci toată pagina, iar bunica își pune costumul.',
+        f3t: 'Replica zilei', f3: 'Câte o poveste pentru fiecare zi din an, plus Crăciunul, Paștele, Mărțișorul, 1 Decembrie și o urare de ziua ta.',
+        f4t: 'Raportul săptămânii', f4: 'Vineri seara îți dă notă pe săptămână: filmulețe, nopți pierdute, pauze făcute. Îl poți salva ca imagine.',
+        f5t: 'Butonul care fuge', f5: 'Din când în când, un buton „Cumpără” se lasă greu prins. Niciodată pe site-uri de bănci, plăți sau login.',
+        f6t: 'Pauze sănătoase', f6: 'După aproape o oră fără pauză, te trimite să te miști și să bei un pahar cu apă.',
+        f7t: 'Te știe pe nume', f7: 'Îi spui cum te cheamă și când e ziua ta. Sau sari peste și rămâi „puiule”.',
+        f8t: 'Cât de băgăcioasă vrei', f8: 'Cuminte sau agresivă, rar sau des, în orice colț. O pui pe mut pe un site sau o trimiți la somn o oră.',
+        opt: 'opțional',
+        privTitle: 'Ce află bunica despre tine?', privSub: 'Nimic ce să plece de pe calculatorul tău. Bunica e bârfitoare, dar nu povestește nimănui.',
+        p1: 'Fără servere, fără conturi, fără reclame, fără statistici.', p2: 'Setările, numele și contoarele pentru raport stau doar în browserul tău.',
+        p3: 'Textul paginii rămâne pe pagină: și traducerea în corporatistă se face local.', privLink: 'Citește politica de confidențialitate', privShort: 'Confidențialitate',
+        coffeeTitle: 'Dă-i bunicii o cafea', coffeeCta: 'Dă-i bunicii o cafea',
+        coffeeText: 'Bunica Online e gratuită și fără reclame. Dacă ți-a smuls măcar un zâmbet, o cafea o ajută să coacă replici noi. Și cozonac.',
+        shareTitle: 'Trimite-o unui prieten', shareText: 'Știi pe cineva care stă prea mult pe net? Bunica îi spune ea de la tine să mănânce ceva.',
+        copy: 'Copiază linkul', copied: '✓ Copiat!', mail: 'E-mail',
+        shareMsg: 'Bunica Online: o bunică virtuală care îți comentează viața pe internet. Te întreabă și dacă ai mâncat.', shareSubject: 'Bunica Online',
+      },
+      en: {
+        title: 'Grandma Online — a virtual grandma for your browser',
+        brand: 'Grandma Online', pill: 'Free extension for Chrome and Firefox', h1: 'Grandma Online', h1sub: 'She sits in the corner and watches. That’s all.',
+        lead: 'A virtual grandma sits in the corner of your screen and comments on your life online. She frets over your shopping cart, sends you to bed after midnight and asks if you’ve eaten.',
+        addChrome: 'Add to Chrome', addFirefox: 'Add to Firefox', soonChrome: 'Coming soon to the Chrome Web Store', soonFirefox: 'Coming soon to Firefox Add-ons',
+        fine: 'Free · no ads · no accounts · nothing leaves your browser. Also works in Edge, Brave and Opera, from the Chrome Web Store.',
+        noteMobile: 'Grandma lives on computers: open this page in Chrome or Firefox on a laptop or desktop.',
+        noteSafari: 'She doesn’t work in Safari. Open this page in Chrome, Edge, Brave or Firefox.',
+        grandma: 'Grandma', poke: 'Poke Grandma', next: '↻ Another line', corpBtn: 'Corporate Translator', band: 'Corporate Mode · 7 synergies delivered',
+        featTitle: 'What Grandma does',
+        featSub: 'She doesn’t ask for anything. She sits in the corner, watches what you’re up to and, every now and then, has something to say. Like any grandma.',
+        f1t: 'She knows where you are', f1: 'Videos, shopping, email, news, chatbots. Grandma has an opinion on all of it, especially at 2 a.m.',
+        f2: 'Select text, right-click, and “I don’t know” becomes “I’ll circle back on that.” Or switch the whole page, and Grandma puts on a suit.',
+        f3t: 'On this day', f3: 'A little story for every day of the year, plus the holidays, Thanksgiving and the Fourth included, and a birthday wish.',
+        f4t: 'Weekly report', f4: 'Friday evening she grades your week: videos, late nights, breaks taken. You can save it as an image.',
+        f5t: 'The runaway button', f5: 'Now and then a “Buy” button plays hard to get. Never on banking, payment or login sites.',
+        f6t: 'Healthy breaks', f6: 'After almost an hour without a break, she sends you off to stretch and drink a glass of water.',
+        f7t: 'Knows your name', f7: 'Tell her your name and birthday. Or skip it and stay “sweetheart.”',
+        f8t: 'As nosy as you like', f8: 'Polite or chatty, rarely or often, any corner. Mute her on a site or send her off for an hour’s nap.',
+        opt: 'optional',
+        privTitle: 'What does Grandma know about you?', privSub: 'Nothing that ever leaves your computer. Grandma loves gossip, but she keeps yours to herself.',
+        p1: 'No servers, no accounts, no ads, no analytics.', p2: 'Settings, your name and the report counters stay in your browser only.',
+        p3: 'Page text stays on the page: even the corporate translation happens locally.', privLink: 'Read the privacy policy', privShort: 'Privacy',
+        coffeeTitle: 'Buy Grandma a coffee', coffeeCta: 'Buy Grandma a coffee',
+        coffeeText: 'Grandma Online is free and has no ads. If she made you smile even once, a coffee keeps her baking new lines. And pie.',
+        shareTitle: 'Send her to a friend', shareText: 'Know someone who’s online way too much? Grandma will tell them to eat something, from you.',
+        copy: 'Copy link', copied: '✓ Copied!', mail: 'Email',
+        shareMsg: 'Grandma Online: a virtual grandma who comments on your browsing. She\'ll ask if you\'ve eaten, too.', shareSubject: 'Grandma Online',
+      },
+    };
+
+    // replici reale din extensie, câte una pe tip de site
+    const SCENES = {
+      ro: [
+        { kind: 'video', url: 'video.example.com/watch?v=pisici', text: 'Încă un clip și gata, da? Așa ai zis și acum o oră.' },
+        { kind: 'shop', url: 'shop.example.com/cos', text: 'Coșul ăla de cumpărături e mai plin decât frigiderul tău.' },
+        { kind: 'mail', url: 'mail.example.com/inbox', text: 'Nu mai răspunde la mailuri noaptea, că nu ești la pompieri.' },
+        { kind: 'news', url: 'stiri.example.com', text: 'La știri numai lucruri rele. Citește și tu un horoscop, ceva.' },
+        { kind: 'chat', url: 'chat.example.com', text: 'Spune-i robotului mulțumesc. Nu se știe niciodată.' },
+      ],
+      en: [
+        { kind: 'video', url: 'video.example.com/watch?v=cats', text: 'Just one more video, right? That’s what you said an hour ago.' },
+        { kind: 'shop', url: 'shop.example.com/cart', text: 'Your shopping cart is fuller than your fridge.' },
+        { kind: 'mail', url: 'mail.example.com/inbox', text: 'Stop answering emails at night. You’re not a firefighter.' },
+        { kind: 'news', url: 'news.example.com', text: 'It’s all bad news. Read the funny pages instead, dear.' },
+        { kind: 'chat', url: 'chat.example.com', text: 'Say thank you to the robot. You never know.' },
+      ],
+    };
+    const POKES = {
+      ro: ['Ce mă tot gâdili? Stai cuminte.', 'Da, puiule, aici sunt. Ce vrei?', 'Ți-e foame? Zi, nu te rușina.'],
+      en: ['Stop poking me, that tickles.', 'Yes, sweetheart, I’m right here. What do you need?', 'Are you hungry? Just say so, don’t be shy.'],
+    };
+    // textul a trecut prin traducătorul extensiei; perechile sunt [înlocuit, original]
+    const CORP = {
+      ro: {
+        title: 'Notițe pentru mâine', url: 'notite.example.com/draft', orig: 'Original: ',
+        corp: [['Revin cu un update', 'Nu știu'], ' dacă ajung la ', ['sesiune de brainstorming', 'ședință'], '. Am o ', ['provocare strategică', 'problemă'], ' cu ', ['workstream-ul', 'proiectul'], ', dar ', ['la următorul standup', 'mâine'], ' ', ['facem un touchpoint', 'vorbim'], ' cu ', ['stakeholderul principal', 'șeful'], '.'],
+        comment: 'Nu înțeleg nimic, dar sună scump.',
+      },
+      en: {
+        title: 'Notes for tomorrow', url: 'notes.example.com/draft', orig: 'Original: ',
+        corp: ['The ', ['line manager', 'boss'], ' wants ', ['a pitch', 'a presentation'], ' ', ['this quarter', 'today'], '. ', ['I\'ll circle back on that', 'I don\'t know'], ' if the ', ['squad', 'team'], ' has time, we have ', ['a challenge', 'a problem'], '.'],
+        comment: 'I don’t understand a word, but it sounds expensive.',
+      },
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const params = new URLSearchParams(location.search);
+    let lang = params.get('lang');
+    try { lang ||= localStorage.getItem('bunica-lang'); } catch {}
+    if (lang !== 'ro' && lang !== 'en') lang = (navigator.language || '').toLowerCase().startsWith('ro') ? 'ro' : 'en';
+
+    // ---------- magazine: butonul potrivit browserului e primul ----------
+    const ua = navigator.userAgent;
+    const isFirefox = /firefox|fxios/i.test(ua);
+    const isMobile = /android|iphone|ipad|mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /macintosh/i.test(ua));
+    const isSafari = /safari/i.test(ua) && !/chrome|chromium|crios|edg|opr|firefox|fxios/i.test(ua);
+    function setupStores() {
+      const chrome = $('storeChrome');
+      const firefox = $('storeFirefox');
+      for (const [a, url] of [[chrome, STORE.chrome], [firefox, STORE.firefox]]) {
+        if (!url) continue;
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.removeAttribute('aria-disabled');
+      }
+      if (isFirefox) {
+        firefox.classList.add('primary');
+        chrome.classList.remove('primary');
+        $('stores').prepend(firefox);
+      }
+    }
+
+    // ---------- limba ----------
+    function applyLang() {
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      for (const el of document.querySelectorAll('[data-i]')) {
+        const v = t[el.dataset.i];
+        if (v != null) el.textContent = v;
+      }
+      for (const el of document.querySelectorAll('[data-i-label]')) el.setAttribute('aria-label', t[el.dataset.iLabel]);
+      for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      const note = $('browserNote');
+      note.hidden = !(isMobile || isSafari);
+      if (!note.hidden) note.textContent = isMobile ? t.noteMobile : t.noteSafari;
+      const msg = `${t.shareMsg} ${SITE}`;
+      $('shWa').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      $('shFb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE)}`;
+      $('shMail').href = `mailto:?subject=${encodeURIComponent(t.shareSubject)}&body=${encodeURIComponent(`${t.shareMsg}\n\n${SITE}`)}`;
+      renderScene(false);
+    }
+    for (const b of document.querySelectorAll('.lang button')) {
+      b.addEventListener('click', () => {
+        lang = b.dataset.lang;
+        try { localStorage.setItem('bunica-lang', lang); } catch {}
+        applyLang();
+      });
+    }
+
+    // ---------- demo ----------
+    let scene = 0;
+    let corp = false;
+    let pokeIdx = 0;
+    let autoTimer = null;
+    let swapTimer = null;
+    const PAGES = {
+      video: () => '<div class="video"></div><div class="sk title"></div><div class="sk w60"></div><div class="sk w40"></div>',
+      shop: () => [1, 2, 3].map(() => '<div class="row"><div class="thumb"></div><div class="grow"><div class="sk w80"></div><div class="sk w40"></div></div><div class="price">' + (lang === 'ro' ? '1.299 lei' : '$129') + '</div></div>').join(''),
+      mail: () => [1, 2, 3, 4].map(() => '<div class="row"><div class="grow"><div class="sk w30" style="background:#E8D9C7"></div><div class="sk w80"></div></div></div>').join(''),
+      news: () => '<div class="sk title"></div><div class="sk title w60"></div><div class="row" style="border:0"><div class="thumb" style="width:120px;height:80px"></div><div class="grow"><div class="sk"></div><div class="sk w80"></div><div class="sk w60"></div></div></div><div class="sk"></div><div class="sk w80"></div>',
+      chat: () => '<div class="chat"><div class="msg me" style="width:45%"></div><div class="msg" style="width:65%"></div><div class="msg me" style="width:35%"></div><div class="msg" style="width:55%"></div></div>',
+    };
+    function corpDoc() {
+      const c = CORP[lang];
+      const doc = document.createElement('div');
+      doc.className = 'doc';
+      const h = document.createElement('h3');
+      h.textContent = c.title;
+      const p = document.createElement('p');
+      p.style.margin = '0';
+      for (const seg of c.corp) {
+        if (typeof seg === 'string') { p.append(seg); continue; }
+        const m = document.createElement('mark');
+        m.textContent = seg[0];
+        m.title = c.orig + seg[1];
+        p.append(m);
+      }
+      doc.append(h, p);
+      return doc;
+    }
+    function say(text, animate) {
+      clearTimeout(swapTimer);
+      const bubble = $('demoBubble');
+      if (!animate || reduced) {
+        bubble.classList.remove('swap');
+        $('demoText').textContent = text;
+        return;
+      }
+      bubble.classList.add('swap');
+      swapTimer = setTimeout(() => {
+        $('demoText').textContent = text;
+        bubble.classList.remove('swap');
+      }, 220);
+    }
+    function renderScene(animate = true) {
+      const page = $('demoPage');
+      $('demoGranny').classList.toggle('corp', corp);
+      $('win').classList.toggle('corp-on', corp);
+      $('demoBand').hidden = !corp;
+      if (corp) {
+        $('demoUrl').textContent = CORP[lang].url;
+        page.replaceChildren(corpDoc());
+        say(CORP[lang].comment, animate);
+        return;
+      }
+      const s = SCENES[lang][scene % SCENES[lang].length];
+      $('demoUrl').textContent = s.url;
+      page.innerHTML = PAGES[s.kind]();
+      say(s.text, animate);
+    }
+    function next() {
+      corp = false;
+      $('demoCorp').setAttribute('aria-pressed', 'false');
+      scene = (scene + 1) % SCENES[lang].length;
+      renderScene();
+    }
+    // scenele se schimbă singure, până apeși tu ceva; cu „mișcare redusă” nu se schimbă deloc
+    function startAuto() {
+      if (reduced) return;
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => { if (!document.hidden && !corp) next(); }, 6500);
+    }
+    $('demoNext').addEventListener('click', () => { next(); startAuto(); });
+    $('demoCorp').addEventListener('click', () => {
+      corp = !corp;
+      $('demoCorp').setAttribute('aria-pressed', String(corp));
+      renderScene();
+      startAuto();
+    });
+    $('demoGranny').addEventListener('click', () => {
+      say(POKES[lang][pokeIdx++ % POKES[lang].length], true);
+      startAuto();
+    });
+
+    // ochii bunicii urmăresc mouse-ul; clipește din când în când
+    const granny = $('demoGranny');
+    const eyes = granny.querySelectorAll('.eye');
+    if (!reduced) {
+      let rect = null;
+      let rectAt = 0;
+      addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        if (!rect || now - rectAt > 800) { rect = granny.getBoundingClientRect(); rectAt = now; }
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        const k = Math.min(1, d / 300) * 2.4;
+        for (const eye of eyes) eye.style.transform = `translate(${(dx / d) * k}px, ${(dy / d) * k}px)`;
+      }, { passive: true });
+      const blink = () => {
+        granny.classList.add('blink');
+        setTimeout(() => granny.classList.remove('blink'), 140);
+        setTimeout(blink, 3000 + Math.random() * 4000);
+      };
+      setTimeout(blink, 2500);
+    }
+
+    // ---------- „Copiază linkul” ----------
+    let copyTimer = null;
+    $('copyLink').addEventListener('click', async () => {
+      const t = T[lang];
+      const text = `${t.shareMsg} ${SITE}`;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+        document.body.append(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+      if (!ok) return;
+      clearTimeout(copyTimer);
+      $('copyLink').textContent = t.copied;
+      copyTimer = setTimeout(() => { $('copyLink').textContent = T[lang].copy; }, 1800);
+    });
+
+    setupStores();
+    applyLang();
+    startAuto();
+  })();
+  </script>
+</body>
+</html>
