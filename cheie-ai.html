@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cum îți faci o cheie de AI pentru Bunica Plus</title>
+  <meta name="description" content="Ghid pas cu pas: cheia de AI pentru Bunica Plus, la OpenAI, Google Gemini, OpenRouter, Groq, Mistral, Ollama sau LM Studio.">
+  <link rel="canonical" href="https://horobeanu.github.io/bunica-online/cheie-ai.html">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="theme-color" content="#FFF8EE">
+  <meta property="og:title" content="Cum îți faci o cheie de AI pentru Bunica Plus">
+  <meta property="og:description" content="Pas cu pas, pentru fiecare furnizor: OpenAI, Gemini, OpenRouter, Groq, Mistral, Ollama, LM Studio.">
+  <meta property="og:image" content="https://horobeanu.github.io/bunica-online/og.png">
+  <style>
+    :root { --bg: #FFF8EE; --line: #F0D9BF; --soft: #F7E8D5; --text: #3B2A20; --muted: #7C5B47; --accent: #A4524A; --ring: #E9B98C; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: var(--accent); }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; }
+    .lang { display: inline-flex; border: 1px solid var(--ring); border-radius: 999px; overflow: hidden; background: #fff; }
+    .lang button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); padding: 5px 12px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; margin: 18px 0 10px; letter-spacing: -.01em; }
+    .lead { color: #5B4334; font-size: 18px; margin: 0 0 18px; }
+    nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+    nav.toc a { text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid var(--ring); background: #fff; border-radius: 999px; padding: 5px 12px; }
+    nav.toc a:hover { background: var(--soft); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin: 0 0 16px; scroll-margin-top: 16px; }
+    .card h2 { margin: 0 0 4px; font-size: 22px; }
+    .card .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+      background: var(--soft); border-radius: 999px; padding: 1px 9px; margin: 0 0 10px; }
+    .card ol { padding-left: 22px; margin: 8px 0; }
+    .card li { margin: 6px 0; }
+    .card .note { background: #FFF3E4; border-left: 4px solid #C8735F; border-radius: 0 10px 10px 0; padding: 8px 12px; margin: 10px 0 0; font-size: 15px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: #F6ECE0; padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+    pre { background: #2D2420; color: #FCEBDD; border-radius: 10px; padding: 10px 14px; overflow-x: auto; font-size: 14px; }
+    pre code { background: none; padding: 0; color: inherit; }
+    .tips { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin: 26px 0 16px; }
+    .tips h2 { margin: 0 0 8px; font-size: 20px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 30px; color: var(--muted); font-size: 14px; }
+    [hidden] { display: none !important; }
+    .lang button:focus-visible, nav.toc a:focus-visible { outline: 3px solid #C8735F; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt=""><span data-l="ro">Bunica Online</span><span data-l="en" hidden>Grandma Online</span></a>
+    <div class="lang" role="group" aria-label="Limba / Language">
+      <button type="button" data-set="ro" aria-pressed="true">RO</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <!-- ===================== ROMÂNĂ ===================== -->
+  <main class="wrap" data-l="ro">
+    <h1>Cum îți faci o cheie de AI pentru Bunica Plus</h1>
+    <p class="lead">Ca să stai de vorbă cu bunica, ea are nevoie de un AI prin care să-ți răspundă. Îl alegi tu și îl plătești direct la furnizor (unii au și o variantă gratuită). Corporate Translator merge și fără cheie.</p>
+    <nav class="toc">
+      <a href="#openai">OpenAI</a><a href="#gemini">Google Gemini</a><a href="#openrouter">OpenRouter</a><a href="#groq">Groq</a>
+      <a href="#mistral">Mistral</a><a href="#ollama">Ollama</a><a href="#lmstudio">LM Studio</a><a href="#custom">Alt furnizor</a>
+    </nav>
+
+    <section class="card" id="openai">
+      <h2>OpenAI</h2><span class="tag">plătești ce folosești</span>
+      <ol>
+        <li>Intră pe <a href="https://platform.openai.com/" target="_blank" rel="noopener">platform.openai.com</a> și fă-ți cont (sau intră cu cel pe care îl ai).</li>
+        <li>La <b>Billing</b>, adaugă un credit mic, de exemplu 5 dolari. Abonamentul ChatGPT nu include accesul prin API.</li>
+        <li>Mergi la <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API keys</a> și apasă <b>Create new secret key</b>. Dă-i un nume, de exemplu „Bunica”.</li>
+        <li>Copiază cheia (începe cu <code>sk-</code>). O vezi o singură dată, așa că lipește-o direct în Bunica Plus.</li>
+        <li>În Bunica Plus: alege <b>OpenAI</b>, lipește cheia, apasă <b>Arată modelele</b> și alege un model mic, de obicei cu „mini” în nume.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="gemini">
+      <h2>Google Gemini</h2><span class="tag">are și variantă gratuită</span>
+      <ol>
+        <li>Intră în <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> cu contul tău Google.</li>
+        <li>Apasă <b>Get API key</b>, apoi <b>Create API key</b>. Dacă îți cere un proiect, lasă-l să-l creeze singur.</li>
+        <li>Copiază cheia (începe de obicei cu <code>AIza</code>).</li>
+        <li>În Bunica Plus: alege <b>Google Gemini</b>, lipește cheia, apasă <b>Arată modelele</b> și alege un model „flash”.</li>
+      </ol>
+      <p class="note">Pe varianta gratuită, condițiile Google permit folosirea conversațiilor pentru îmbunătățirea produselor lor. Dacă nu vrei asta, activează facturarea în contul Google.</p>
+    </section>
+
+    <section class="card" id="openrouter">
+      <h2>OpenRouter</h2><span class="tag">o cheie, multe modele</span>
+      <ol>
+        <li>Intră pe <a href="https://openrouter.ai/" target="_blank" rel="noopener">openrouter.ai</a> și fă-ți cont.</li>
+        <li>La <b>Credits</b>, adaugă un credit mic. Unele modele sunt gratuite (au „free” în nume), dar cu limite.</li>
+        <li>Mergi la <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Keys</a>, apasă <b>Create Key</b> și copiaz-o (începe cu <code>sk-or-</code>).</li>
+        <li>În Bunica Plus: alege <b>OpenRouter</b>, lipește cheia, apasă <b>Arată modelele</b> și alege unul (Claude, GPT, Llama, Gemini și multe altele).</li>
+      </ol>
+    </section>
+
+    <section class="card" id="groq">
+      <h2>Groq</h2><span class="tag">foarte rapid · are variantă gratuită</span>
+      <ol>
+        <li>Intră pe <a href="https://console.groq.com/" target="_blank" rel="noopener">console.groq.com</a> și fă-ți cont.</li>
+        <li>Mergi la <a href="https://console.groq.com/keys" target="_blank" rel="noopener">API Keys</a>, apasă <b>Create API Key</b> și copiaz-o (începe cu <code>gsk_</code>).</li>
+        <li>În Bunica Plus: alege <b>Groq</b>, lipește cheia, apasă <b>Arată modelele</b> și alege un model Llama.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="mistral">
+      <h2>Mistral</h2><span class="tag">european</span>
+      <ol>
+        <li>Intră pe <a href="https://console.mistral.ai/" target="_blank" rel="noopener">console.mistral.ai</a> și fă-ți cont. Îți cere să alegi un plan; există și unul pentru încercări.</li>
+        <li>Mergi la <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">API Keys</a>, apasă <b>Create new key</b> și copiaz-o.</li>
+        <li>În Bunica Plus: alege <b>Mistral</b>, lipește cheia, apasă <b>Arată modelele</b> și alege un model „small”.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="ollama">
+      <h2>Ollama</h2><span class="tag">pe calculatorul tău · gratuit</span>
+      <ol>
+        <li>Instalează Ollama de pe <a href="https://ollama.com/" target="_blank" rel="noopener">ollama.com</a>.</li>
+        <li>Descarcă un model mic. În Terminal (sau Command Prompt):
+          <pre><code>ollama pull llama3.2</code></pre></li>
+        <li>Dă-i voie extensiei să vorbească cu Ollama, apoi repornește Ollama:
+          <p>macOS:</p>
+          <pre><code>launchctl setenv OLLAMA_ORIGINS "chrome-extension://*,moz-extension://*"</code></pre>
+          <p>Windows: în <b>Setări → Sistem → Despre → Setări avansate de sistem → Variabile de mediu</b>, adaugă variabila <code>OLLAMA_ORIGINS</code> cu valoarea <code>chrome-extension://*,moz-extension://*</code>.</p>
+        </li>
+        <li>În Bunica Plus: alege <b>Ollama</b> (adresa e <code>http://localhost:11434/v1</code>, fără cheie), apasă <b>Arată modelele</b> și alege modelul descărcat.</li>
+      </ol>
+      <p class="note">Merge doar cât timp Ollama e pornit. Pe un calculator mai vechi, răspunsurile pot dura câteva secunde.</p>
+    </section>
+
+    <section class="card" id="lmstudio">
+      <h2>LM Studio</h2><span class="tag">pe calculatorul tău · gratuit</span>
+      <ol>
+        <li>Instalează LM Studio de pe <a href="https://lmstudio.ai/" target="_blank" rel="noopener">lmstudio.ai</a> și descarcă din aplicație un model mic.</li>
+        <li>În fila <b>Developer</b>, pornește serverul local (<b>Start Server</b>) și activează <b>CORS</b> din setările serverului.</li>
+        <li>În Bunica Plus: alege <b>LM Studio</b> (adresa e <code>http://localhost:1234/v1</code>, fără cheie), apasă <b>Arată modelele</b> și alege modelul încărcat.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="custom">
+      <h2>Alt furnizor</h2><span class="tag">compatibil OpenAI</span>
+      <p>Merge orice furnizor cu API compatibil OpenAI. Îți trebuie trei lucruri din contul lor: <b>adresa API</b> (se termină de obicei în <code>/v1</code>), <b>cheia</b> și <b>numele modelului</b>. În Bunica Plus alegi <b>Altul</b> și le completezi.</p>
+    </section>
+
+    <section class="tips">
+      <h2>Bine de știut</h2>
+      <ul>
+        <li><b>Cât costă?</b> Bunica răspunde scurt. Cu un model mic, o mie de mesaje costă de obicei sub un dolar. Prețurile le stabilește furnizorul și se pot schimba.</li>
+        <li><b>Cheia e ca o parolă.</b> N-o trimite nimănui. Bunica o ține doar în browserul tău și o trimite doar furnizorului ales.</li>
+        <li><b>Pune o limită.</b> În contul furnizorului poți seta o limită lunară de cheltuieli, ca să dormi liniștit.</li>
+        <li><b>Te-ai răzgândit?</b> Ștergi cheia din contul furnizorului și din Bunica Plus („Șterge setările AI”).</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <main class="wrap" data-l="en" hidden>
+    <h1>How to get an AI key for Grandma Plus</h1>
+    <p class="lead">To chat with Grandma, she needs an AI to answer through. You pick it and pay the provider directly (some have a free tier). The Corporate Translator works without a key.</p>
+    <nav class="toc">
+      <a href="#openai-en">OpenAI</a><a href="#gemini-en">Google Gemini</a><a href="#openrouter-en">OpenRouter</a><a href="#groq-en">Groq</a>
+      <a href="#mistral-en">Mistral</a><a href="#ollama-en">Ollama</a><a href="#lmstudio-en">LM Studio</a><a href="#custom-en">Other provider</a>
+    </nav>
+
+    <section class="card" id="openai-en">
+      <h2>OpenAI</h2><span class="tag">pay as you go</span>
+      <ol>
+        <li>Go to <a href="https://platform.openai.com/" target="_blank" rel="noopener">platform.openai.com</a> and sign up (or log in).</li>
+        <li>Under <b>Billing</b>, add a little credit, say $5. A ChatGPT subscription doesn’t include API access.</li>
+        <li>Open <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API keys</a> and click <b>Create new secret key</b>. Name it something like “Grandma”.</li>
+        <li>Copy the key (it starts with <code>sk-</code>). You only see it once, so paste it straight into Grandma Plus.</li>
+        <li>In Grandma Plus: pick <b>OpenAI</b>, paste the key, click <b>Show models</b> and choose a small one, usually with “mini” in the name.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="gemini-en">
+      <h2>Google Gemini</h2><span class="tag">has a free tier</span>
+      <ol>
+        <li>Open <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> with your Google account.</li>
+        <li>Click <b>Get API key</b>, then <b>Create API key</b>. If it asks for a project, let it create one.</li>
+        <li>Copy the key (it usually starts with <code>AIza</code>).</li>
+        <li>In Grandma Plus: pick <b>Google Gemini</b>, paste the key, click <b>Show models</b> and choose a “flash” model.</li>
+      </ol>
+      <p class="note">On the free tier, Google’s terms allow using your conversations to improve their products. If you don’t want that, turn on billing in your Google account.</p>
+    </section>
+
+    <section class="card" id="openrouter-en">
+      <h2>OpenRouter</h2><span class="tag">one key, many models</span>
+      <ol>
+        <li>Go to <a href="https://openrouter.ai/" target="_blank" rel="noopener">openrouter.ai</a> and sign up.</li>
+        <li>Under <b>Credits</b>, add a little credit. Some models are free (they have “free” in the name), with limits.</li>
+        <li>Open <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Keys</a>, click <b>Create Key</b> and copy it (it starts with <code>sk-or-</code>).</li>
+        <li>In Grandma Plus: pick <b>OpenRouter</b>, paste the key, click <b>Show models</b> and choose one (Claude, GPT, Llama, Gemini and many more).</li>
+      </ol>
+    </section>
+
+    <section class="card" id="groq-en">
+      <h2>Groq</h2><span class="tag">very fast · has a free tier</span>
+      <ol>
+        <li>Go to <a href="https://console.groq.com/" target="_blank" rel="noopener">console.groq.com</a> and sign up.</li>
+        <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">API Keys</a>, click <b>Create API Key</b> and copy it (it starts with <code>gsk_</code>).</li>
+        <li>In Grandma Plus: pick <b>Groq</b>, paste the key, click <b>Show models</b> and choose a Llama model.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="mistral-en">
+      <h2>Mistral</h2><span class="tag">European</span>
+      <ol>
+        <li>Go to <a href="https://console.mistral.ai/" target="_blank" rel="noopener">console.mistral.ai</a> and sign up. It asks you to pick a plan; there’s one for trying things out.</li>
+        <li>Open <a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">API Keys</a>, click <b>Create new key</b> and copy it.</li>
+        <li>In Grandma Plus: pick <b>Mistral</b>, paste the key, click <b>Show models</b> and choose a “small” model.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="ollama-en">
+      <h2>Ollama</h2><span class="tag">on your computer · free</span>
+      <ol>
+        <li>Install Ollama from <a href="https://ollama.com/" target="_blank" rel="noopener">ollama.com</a>.</li>
+        <li>Download a small model. In Terminal (or Command Prompt):
+          <pre><code>ollama pull llama3.2</code></pre></li>
+        <li>Allow the extension to talk to Ollama, then restart Ollama:
+          <p>macOS:</p>
+          <pre><code>launchctl setenv OLLAMA_ORIGINS "chrome-extension://*,moz-extension://*"</code></pre>
+          <p>Windows: in <b>Settings → System → About → Advanced system settings → Environment Variables</b>, add <code>OLLAMA_ORIGINS</code> with the value <code>chrome-extension://*,moz-extension://*</code>.</p>
+        </li>
+        <li>In Grandma Plus: pick <b>Ollama</b> (the address is <code>http://localhost:11434/v1</code>, no key), click <b>Show models</b> and choose the model you downloaded.</li>
+      </ol>
+      <p class="note">It only works while Ollama is running. On an older computer, answers can take a few seconds.</p>
+    </section>
+
+    <section class="card" id="lmstudio-en">
+      <h2>LM Studio</h2><span class="tag">on your computer · free</span>
+      <ol>
+        <li>Install LM Studio from <a href="https://lmstudio.ai/" target="_blank" rel="noopener">lmstudio.ai</a> and download a small model in the app.</li>
+        <li>In the <b>Developer</b> tab, start the local server (<b>Start Server</b>) and turn on <b>CORS</b> in the server settings.</li>
+        <li>In Grandma Plus: pick <b>LM Studio</b> (the address is <code>http://localhost:1234/v1</code>, no key), click <b>Show models</b> and choose the loaded model.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="custom-en">
+      <h2>Other provider</h2><span class="tag">OpenAI-compatible</span>
+      <p>Any provider with an OpenAI-compatible API works. You need three things from your account there: the <b>API address</b> (usually ending in <code>/v1</code>), the <b>key</b> and the <b>model name</b>. In Grandma Plus, pick <b>Other</b> and fill them in.</p>
+    </section>
+
+    <section class="tips">
+      <h2>Good to know</h2>
+      <ul>
+        <li><b>What does it cost?</b> Grandma keeps it short. With a small model, a thousand messages usually cost under a dollar. Prices are set by the provider and can change.</li>
+        <li><b>Treat the key like a password.</b> Don’t share it. Grandma keeps it in your browser only and sends it only to the provider you chose.</li>
+        <li><b>Set a limit.</b> Most providers let you set a monthly spending cap, so you can sleep easy.</li>
+        <li><b>Changed your mind?</b> Delete the key in your provider account and in Grandma Plus (“Clear AI settings”).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a href="./" data-l="ro">← Înapoi la Bunica Online</a><a href="./" data-l="en" hidden>← Back to Grandma Online</a> · <a href="privacy.html">Confidențialitate / Privacy</a></div>
+  </footer>
+
+  <script>
+  (() => {
+    // limba: ?lang=, apoi alegerea salvată, apoi limba browserului; ancorele merg în ambele limbi (#ollama și #ollama-en)
+    const params = new URLSearchParams(location.search);
+    let lang = params.get('lang');
+    try { lang ||= localStorage.getItem('bunica-lang'); } catch {}
+    if (lang !== 'ro' && lang !== 'en') lang = (navigator.language || '').toLowerCase().startsWith('ro') ? 'ro' : 'en';
+    function apply(scroll) {
+      document.documentElement.lang = lang;
+      document.title = lang === 'ro' ? 'Cum îți faci o cheie de AI pentru Bunica Plus' : 'How to get an AI key for Grandma Plus';
+      for (const el of document.querySelectorAll('[data-l]')) el.hidden = el.dataset.l !== lang;
+      for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+      if (scroll && location.hash) {
+        const id = location.hash.slice(1).replace(/-en$/, '');
+        document.getElementById(lang === 'en' ? `${id}-en` : id)?.scrollIntoView();
+      }
+    }
+    for (const b of document.querySelectorAll('.lang button')) {
+      b.addEventListener('click', () => {
+        lang = b.dataset.set;
+        try { localStorage.setItem('bunica-lang', lang); } catch {}
+        apply(false);
+      });
+    }
+    apply(true);
+  })();
+  </script>
+</body>
+</html>

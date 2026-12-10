@@ -21,6 +21,32 @@
   <meta property="og:locale" content="ro_RO">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bunica Online",
+    "alternateName": "Grandma Online",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Firefox, Edge, Brave, Opera",
+    "url": "https://horobeanu.github.io/bunica-online/",
+    "image": "https://horobeanu.github.io/bunica-online/og.png",
+    "inLanguage": ["ro", "en"],
+    "datePublished": "2026-12-10",
+    "softwareVersion": "0.3.0",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bunica Online",
+      "url": "https://horobeanu.github.io/bunica-online/"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #FFF8EE; --card: #FFFFFF; --line: #F0D9BF; --soft: #F7E8D5; --cream: #F3E7D6;
@@ -33,6 +59,7 @@
     body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
     a { color: var(--accent); }
+    [hidden] { display: none !important; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
     /* antet */
@@ -132,6 +159,14 @@
     .checks li { position: relative; padding-left: 30px; color: #5B4334; }
     .checks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%;
       background: #E3F1E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%233F8A55' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+    .plus { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; background: linear-gradient(135deg, #FFF1E2, #FDE3CC);
+      border: 1px solid var(--ring); border-radius: 18px; padding: 30px; }
+    .plus h2 { margin-top: 12px; }
+    .plus .sub { margin: 0; }
+    .plus-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
+    .plus-cta a:not(.cta) { font-weight: 700; }
+    .soon-pill { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: #fff;
+      border: 1px solid var(--ring); border-radius: 999px; padding: 6px 14px; }
     .duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
     .coffee { display: flex; gap: 22px; align-items: center; background: linear-gradient(135deg, #FFF1E2, #FDE3CC); border: 1px solid var(--ring); border-radius: 18px; padding: 26px; }
     .coffee .granny { position: static; flex: none; width: 108px; height: 108px; cursor: default; overflow: visible; }
@@ -157,7 +192,7 @@
     }
     @media (max-width: 920px) {
       .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 10px; }
-      .privacy, .duo { grid-template-columns: 1fr; }
+      .privacy, .duo, .plus { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .grid { grid-template-columns: 1fr; }
@@ -263,7 +298,7 @@
         </div>
         <div class="controls">
           <button type="button" class="chipbtn" id="demoNext" data-i="next">↻ Altă replică</button>
-          <button type="button" class="chipbtn" id="demoCorp" aria-pressed="false" data-i="corpBtn">Corporate Translator</button>
+          <button type="button" class="chipbtn" id="demoCorp" aria-pressed="false" data-i="corpBtn">Corporate Translator · Plus</button>
         </div>
       </div>
     </section>
@@ -274,13 +309,36 @@
         <p class="sub" data-i="featSub">Nu-ți cere nimic. Stă în colț, se uită ce faci și, din când în când, are o vorbă de spus. Ca orice bunică.</p>
         <div class="grid">
           <div class="card"><h3 data-i="f1t">Știe pe ce site ești</h3><p data-i="f1">Filmulețe, cumpărături, mailuri, știri, roboți care vorbesc. Bunica are ceva de zis la fiecare, mai ales la două noaptea.</p></div>
-          <div class="card"><h3>Corporate Translator</h3><p data-i="f2">Selectezi un text, dai click dreapta, și „nu știu” devine „revin cu un update”. Sau traduci toată pagina, iar bunica își pune costumul.</p></div>
+          <div class="card"><h3>Corporate Translator<span class="opt">Plus</span></h3><p data-i="f2">Selectezi un text, dai click dreapta, și „nu știu” devine „revin cu un update”. Sau traduci toată pagina, iar bunica își pune costumul.</p></div>
           <div class="card"><h3 data-i="f3t">Replica zilei</h3><p data-i="f3">Câte o poveste pentru fiecare zi din an, plus Crăciunul, Paștele, Mărțișorul, 1 Decembrie și o urare de ziua ta.</p></div>
           <div class="card"><h3 data-i="f4t">Raportul săptămânii</h3><p data-i="f4">Vineri seara îți dă notă pe săptămână: filmulețe, nopți pierdute, pauze făcute. Îl poți salva ca imagine.</p></div>
           <div class="card"><h3><span data-i="f5t">Butonul care fuge</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f5">Din când în când, un buton „Cumpără” se lasă greu prins. Niciodată pe site-uri de bănci, plăți sau login.</p></div>
           <div class="card"><h3><span data-i="f6t">Pauze sănătoase</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f6">După aproape o oră fără pauză, te trimite să te miști și să bei un pahar cu apă.</p></div>
           <div class="card"><h3 data-i="f7t">Te știe pe nume</h3><p data-i="f7">Îi spui cum te cheamă și când e ziua ta. Sau sari peste și rămâi „puiule”.</p></div>
           <div class="card"><h3 data-i="f8t">Cât de băgăcioasă vrei</h3><p data-i="f8">Cuminte sau agresivă, rar sau des, în orice colț. O pui pe mut pe un site sau o trimiți la somn o oră.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="plus">
+      <div class="wrap">
+        <div class="plus">
+          <div>
+            <span class="pill">Bunica Plus</span>
+            <h2 data-i="plusTitle">Pentru cei care vor mai mult de la bunica</h2>
+            <p class="sub" data-i="plusSub">Bunica rămâne gratuită. Cu o licență Bunica Plus, mai deblochezi două lucruri:</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li><b>Corporate Translator</b> · <span data-i="plusCorp">click dreapta pe orice text și „nu știu” devine „revin cu un update”. Sau toată pagina în corporatistă, cu bunica la costum.</span></li>
+              <li><b data-i="plusChatT">Stai de vorbă cu ea</b> · <span data-i="plusChat">îi răspunzi în balon și ea îți răspunde, cu vorba ei, prin contul tău de AI (OpenAI, Gemini, Ollama și altele). Cheia rămâne la tine în browser.</span></li>
+            </ul>
+            <div class="plus-cta">
+              <a class="cta" id="plusBuy" target="_blank" rel="noopener" hidden><span data-i="plusBuy">Ia Bunica Plus</span></a>
+              <span class="soon-pill" id="plusSoon" data-i="plusSoon">În curând</span>
+              <a href="cheie-ai.html" data-i="plusGuide">Cum îți faci cheia de AI →</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -332,7 +390,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Bunica Online · <a href="privacy.html" data-i="privShort">Confidențialitate</a></span>
+      <span><span data-i="footBrand">© Bunica Online — originala, din 2026</span> · <a href="privacy.html" data-i="privShort">Confidențialitate</a></span>
       <!-- Contact: dacă vrei o adresă de e-mail pe pagină, adaug-o aici, de ex. <span>Contact: <a href="mailto:…">…</a></span> -->
     </div>
   </footer>
@@ -346,6 +404,8 @@
       firefox: '', // ex. https://addons.mozilla.org/firefox/addon/bunica-online/
     };
     const SITE = 'https://horobeanu.github.io/bunica-online/';
+    // pagina de cumpărare Bunica Plus (Gumroad); gol = „În curând”
+    const PLUS_URL = '';
 
     const T = {
       ro: {
@@ -356,7 +416,7 @@
         fine: 'Gratuită · fără reclame · fără conturi · nimic nu pleacă din browserul tău. Merge și în Edge, Brave și Opera, din Chrome Web Store.',
         noteMobile: 'Bunica stă pe calculator: deschide pagina în Chrome sau Firefox, pe laptop sau desktop.',
         noteSafari: 'Pe Safari nu merge. Deschide pagina în Chrome, Edge, Brave sau Firefox.',
-        grandma: 'Bunica', poke: 'Împunge-o pe bunica', next: '↻ Altă replică', corpBtn: 'Corporate Translator', band: 'Corporate Mode · 7 sinergii livrate',
+        grandma: 'Bunica', poke: 'Împunge-o pe bunica', next: '↻ Altă replică', corpBtn: 'Corporate Translator · Plus', band: 'Corporate Mode · 7 sinergii livrate',
         featTitle: 'Ce face bunica',
         featSub: 'Nu-ți cere nimic. Stă în colț, se uită ce faci și, din când în când, are o vorbă de spus. Ca orice bunică.',
         f1t: 'Știe pe ce site ești', f1: 'Filmulețe, cumpărături, mailuri, știri, roboți care vorbesc. Bunica are ceva de zis la fiecare, mai ales la două noaptea.',
@@ -371,10 +431,15 @@
         privTitle: 'Ce află bunica despre tine?', privSub: 'Nimic ce să plece de pe calculatorul tău. Bunica e bârfitoare, dar nu povestește nimănui.',
         p1: 'Fără servere, fără conturi, fără reclame, fără statistici.', p2: 'Setările, numele și contoarele pentru raport stau doar în browserul tău.',
         p3: 'Textul paginii rămâne pe pagină: și traducerea în corporatistă se face local.', privLink: 'Citește politica de confidențialitate', privShort: 'Confidențialitate',
+        footBrand: '© Bunica Online — originala, din 2026',
         coffeeTitle: 'Dă-i bunicii o cafea', coffeeCta: 'Dă-i bunicii o cafea',
         coffeeText: 'Bunica Online e gratuită și fără reclame. Dacă ți-a smuls măcar un zâmbet, o cafea o ajută să coacă replici noi. Și cozonac.',
         shareTitle: 'Trimite-o unui prieten', shareText: 'Știi pe cineva care stă prea mult pe net? Bunica îi spune ea de la tine să mănânce ceva.',
         copy: 'Copiază linkul', copied: '✓ Copiat!', mail: 'E-mail',
+        plusTitle: 'Pentru cei care vor mai mult de la bunica', plusSub: 'Bunica rămâne gratuită. Cu o licență Bunica Plus, mai deblochezi două lucruri:',
+        plusCorp: 'click dreapta pe orice text și „nu știu” devine „revin cu un update”. Sau toată pagina în corporatistă, cu bunica la costum.',
+        plusChatT: 'Stai de vorbă cu ea', plusChat: 'îi răspunzi în balon și ea îți răspunde, cu vorba ei, prin contul tău de AI (OpenAI, Gemini, Ollama și altele). Cheia rămâne la tine în browser.',
+        plusBuy: 'Ia Bunica Plus', plusSoon: 'În curând', plusGuide: 'Cum îți faci cheia de AI →',
         shareMsg: 'Bunica Online: o bunică virtuală care îți comentează viața pe internet. Te întreabă și dacă ai mâncat.', shareSubject: 'Bunica Online',
       },
       en: {
@@ -385,7 +450,7 @@
         fine: 'Free · no ads · no accounts · nothing leaves your browser. Also works in Edge, Brave and Opera, from the Chrome Web Store.',
         noteMobile: 'Grandma lives on computers: open this page in Chrome or Firefox on a laptop or desktop.',
         noteSafari: 'She doesn’t work in Safari. Open this page in Chrome, Edge, Brave or Firefox.',
-        grandma: 'Grandma', poke: 'Poke Grandma', next: '↻ Another line', corpBtn: 'Corporate Translator', band: 'Corporate Mode · 7 synergies delivered',
+        grandma: 'Grandma', poke: 'Poke Grandma', next: '↻ Another line', corpBtn: 'Corporate Translator · Plus', band: 'Corporate Mode · 7 synergies delivered',
         featTitle: 'What Grandma does',
         featSub: 'She doesn’t ask for anything. She sits in the corner, watches what you’re up to and, every now and then, has something to say. Like any grandma.',
         f1t: 'She knows where you are', f1: 'Videos, shopping, email, news, chatbots. Grandma has an opinion on all of it, especially at 2 a.m.',
@@ -400,10 +465,15 @@
         privTitle: 'What does Grandma know about you?', privSub: 'Nothing that ever leaves your computer. Grandma loves gossip, but she keeps yours to herself.',
         p1: 'No servers, no accounts, no ads, no analytics.', p2: 'Settings, your name and the report counters stay in your browser only.',
         p3: 'Page text stays on the page: even the corporate translation happens locally.', privLink: 'Read the privacy policy', privShort: 'Privacy',
+        footBrand: '© Grandma Online — the original, since 2026',
         coffeeTitle: 'Buy Grandma a coffee', coffeeCta: 'Buy Grandma a coffee',
         coffeeText: 'Grandma Online is free and has no ads. If she made you smile even once, a coffee keeps her baking new lines. And pie.',
         shareTitle: 'Send her to a friend', shareText: 'Know someone who’s online way too much? Grandma will tell them to eat something, from you.',
         copy: 'Copy link', copied: '✓ Copied!', mail: 'Email',
+        plusTitle: 'For those who want a little more from Grandma', plusSub: 'Grandma stays free. A Grandma Plus license unlocks two extras:',
+        plusCorp: 'right-click any text and “I don’t know” becomes “I’ll circle back on that.” Or turn the whole page corporate, with Grandma in a suit.',
+        plusChatT: 'Chat with her', plusChat: 'reply in her bubble and she answers in her own words, through your own AI account (OpenAI, Gemini, Ollama and more). Your key stays in your browser.',
+        plusBuy: 'Get Grandma Plus', plusSoon: 'Coming soon', plusGuide: 'How to get an AI key →',
         shareMsg: 'Grandma Online: a virtual grandma who comments on your browsing. She\'ll ask if you\'ve eaten, too.', shareSubject: 'Grandma Online',
       },
     };
@@ -456,6 +526,11 @@
     const isMobile = /android|iphone|ipad|mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /macintosh/i.test(ua));
     const isSafari = /safari/i.test(ua) && !/chrome|chromium|crios|edg|opr|firefox|fxios/i.test(ua);
     function setupStores() {
+      if (PLUS_URL) {
+        $('plusBuy').href = PLUS_URL;
+        $('plusBuy').hidden = false;
+        $('plusSoon').hidden = true;
+      }
       const chrome = $('storeChrome');
       const firefox = $('storeFirefox');
       for (const [a, url] of [[chrome, STORE.chrome], [firefox, STORE.firefox]]) {

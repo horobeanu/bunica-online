@@ -77,7 +77,7 @@
     <header>
       <div>
         <h1>Bunica Online / Grandma Online</h1>
-        <p class="updated">Ultima actualizare / Last updated: 2026-12-10</p>
+        <p class="updated">Ultima actualizare / Last updated: 2026-12-11</p>
       </div>
       <nav aria-label="Language jump">
         <a href="#ro">Română</a>
@@ -89,7 +89,7 @@
     <section id="ro" lang="ro">
       <h2>Politica de confidențialitate (Română)</h2>
       <div class="highlight">
-        <strong>Pe scurt:</strong> Bunica Online nu colectează, nu transmite și nu vinde niciun fel de date personale sau despre navigarea ta. Totul rămâne 100% local, pe dispozitivul tău (Chrome și Firefox).
+        <strong>Pe scurt:</strong> Bunica Online nu colectează, nu transmite și nu vinde niciun fel de date personale sau despre navigarea ta. Totul rămâne local, pe dispozitivul tău (Chrome și Firefox). Singurele excepții sunt în Bunica Plus, opțional, și le pornești tu: verificarea licenței și vorbitul cu bunica prin furnizorul de AI ales de tine (detalii mai jos). Noi nu primim nimic nici atunci.
       </div>
 
       <h3>Ce date sunt procesate local</h3>
@@ -107,8 +107,16 @@
       <h3>Cum sunt stocate datele</h3>
       <p>Toate setările și contoarele sunt salvate exclusiv în stocarea locală a browserului (<code>chrome.storage.local</code>). Nu folosim servere proprii, sincronizare în cloud, cookie-uri, telemetrie sau servicii de analytics.</p>
 
+      <h3>Bunica Plus (opțional)</h3>
+      <ul>
+        <li><strong>Licența:</strong> codul introdus e transformat local într-un hash (SHA-256) și comparat cu o listă publică de pe <code>horobeanu.github.io</code>; extensia doar descarcă lista, codul nu pleacă nicăieri. Cheile cumpărate prin Gumroad se trimit la Gumroad (<code>api.gumroad.com</code>), care se ocupă de plăți, ca să fie verificate: la activare și apoi cel mult o dată pe săptămână. Local se păstrează doar dacă licența e activă, când a fost verificată și, pentru cheile Gumroad, cheia.</li>
+        <li><strong>Vorbitul cu bunica:</strong> doar dacă îl configurezi. Adresa furnizorului de AI, cheia API și modelul stau doar în browserul tău. Când îi scrii bunicii, mesajul tău, ultimele replici din discuție, replica de la care a pornit discuția și un context general (ziua și ora, felul site-ului, de exemplu „la filmulețe”, fără adresă, numele tău, dacă l-ai dat, și sărbătoarea zilei) pleacă direct din browserul tău la furnizorul ales de tine (de exemplu OpenAI, Google, OpenRouter sau un program de pe calculatorul tău, ca Ollama). Furnizorul le prelucrează după politica lui. Discuția nu se salvează: dispare când închizi balonul.</li>
+        <li><strong>Permisiuni:</strong> browserul îți cere voie pentru adresa furnizorului de AI și, pentru cheile Gumroad, pentru <code>api.gumroad.com</code>, doar în momentul în care le folosești.</li>
+        <li>Corporate Translator, inclus în Bunica Plus, rămâne 100% local.</li>
+      </ul>
+
       <h3>Partajarea cu terți</h3>
-      <p>Extensia nu folosește servicii terțe și nu partajează, nu transferă și nu vinde nicio informație către nimeni.</p>
+      <p>Extensia nu partajează, nu transferă și nu vinde nicio informație. Singurele servicii terțe sunt cele din Bunica Plus de mai sus, folosite doar la cererea ta: Gumroad, pentru verificarea cheilor cumpărate acolo, și furnizorul de AI ales de tine.</p>
 
       <h3>Ștergerea datelor</h3>
       <p>Poți șterge toate datele salvate de extensie în orice moment dezinstalând extensia din browser sau ștergând datele extensiei din setările Chrome ori Firefox.</p>
@@ -120,7 +128,7 @@
     <section id="en" lang="en">
       <h2>Privacy Policy (English)</h2>
       <div class="highlight">
-        <strong>Summary:</strong> Grandma Online does not collect, store remotely, transmit, or sell any personal data or browsing history. Everything stays 100% local on your device (Chrome and Firefox).
+        <strong>Summary:</strong> Grandma Online does not collect, store remotely, transmit, or sell any personal data or browsing history. Everything stays local on your device (Chrome and Firefox). The only exceptions are in the optional Grandma Plus, and you turn them on yourself: checking your license and chatting with Grandma through the AI provider you choose (details below). Even then, nothing reaches us.
       </div>
 
       <h3>What Data Is Processed Locally</h3>
@@ -138,8 +146,16 @@
       <h3>How Data Is Stored</h3>
       <p>All preferences and local counters are stored exclusively on your device using local browser extension storage (<code>chrome.storage.local</code>). The extension does not use remote servers, cloud sync, cookies, telemetry, or analytics.</p>
 
+      <h3>Grandma Plus (optional)</h3>
+      <ul>
+        <li><strong>License:</strong> the code you enter is turned into a hash (SHA-256) locally and compared with a public list on <code>horobeanu.github.io</code>; the extension only downloads the list, and your code goes nowhere. Keys bought through Gumroad are sent to Gumroad (<code>api.gumroad.com</code>), which handles payments, to be verified: on activation and then at most once a week. Locally we keep only whether the license is active, when it was checked and, for Gumroad keys, the key itself.</li>
+        <li><strong>Chatting with Grandma:</strong> only if you set it up. Your AI provider’s address, API key and model stay in your browser. When you write to Grandma, your message, the last few lines of the chat, the line the chat started from and some general context (day and time, the kind of site, e.g. “watching videos”, never its address, your name if you gave one, and today’s holiday) go straight from your browser to the provider you chose (for example OpenAI, Google, OpenRouter, or a program on your own computer such as Ollama). The provider processes them under its own policy. The chat isn’t saved: it disappears when you close the bubble.</li>
+        <li><strong>Permissions:</strong> your browser asks for permission for your AI provider’s address and, for Gumroad keys, for <code>api.gumroad.com</code>, only when you use them.</li>
+        <li>The Corporate Translator, included in Grandma Plus, stays 100% local.</li>
+      </ul>
+
       <h3>Third-Party Services &amp; Data Sharing</h3>
-      <p>This extension does not use any third-party services and does not share, transfer, or sell any data to anyone.</p>
+      <p>This extension does not share, transfer, or sell any data. The only third-party services are the Grandma Plus ones above, used only when you ask: Gumroad, to verify keys bought there, and the AI provider you choose.</p>
 
       <h3>Data Deletion</h3>
       <p>You can delete all locally stored data at any time by uninstalling the extension or clearing its storage in your Chrome or Firefox settings.</p>
