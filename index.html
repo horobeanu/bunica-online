@@ -33,7 +33,7 @@
     "image": "https://horobeanu.github.io/bunica-online/og.png",
     "inLanguage": ["ro", "en"],
     "datePublished": "2026-12-10",
-    "softwareVersion": "0.4.0",
+    "softwareVersion": "0.5.0",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
@@ -313,9 +313,9 @@
           <div class="card"><h3 data-i="f3t">Replica zilei</h3><p data-i="f3">Câte o poveste pentru fiecare zi din an, plus Crăciunul, Paștele, Mărțișorul, 1 Decembrie și o urare de ziua ta.</p></div>
           <div class="card"><h3 data-i="f4t">Raportul săptămânii</h3><p data-i="f4">Vineri seara îți dă notă pe săptămână: filmulețe, nopți pierdute, pauze făcute. Îl poți salva ca imagine, la fel ca orice replică.</p></div>
           <div class="card"><h3><span data-i="f5t">Butonul care fuge</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f5">Din când în când, un buton „Cumpără” se lasă greu prins. Niciodată pe site-uri de bănci, plăți sau login.</p></div>
-          <div class="card"><h3><span data-i="f6t">Pauze & Modul Focus</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f6">Focus 25 min tace cât lucrezi și te atenționează pe distrageri. Iar după aproape o oră, pauzele sănătoase te trimit la apă.</p></div>
-          <div class="card"><h3 data-i="f7t">Te știe pe nume</h3><p data-i="f7">Îi spui cum te cheamă și când e ziua ta. Sau sari peste și rămâi „puiule”.</p></div>
-          <div class="card"><h3 data-i="f8t">Ritm pe placul tău</h3><p data-i="f8">Alegi ritmul (de la liniștită la non-stop, de 2× mai des), oricare colț, închiderea automată sau liniștea pe un anumit site.</p></div>
+          <div class="card"><h3><span data-i="f6t">Pauze & Modul Focus</span><span class="opt" data-i="opt">opțional</span></h3><p data-i="f6">Focus flexibil (15 / 25 / 45 min) tace cât lucrezi și te atenționează pe distrageri. Iar pauzele sănătoase te trimit la apă.</p></div>
+          <div class="card"><h3 data-i="f7t">Te știe și e a ta</h3><p data-i="f7">Îi spui cum te cheamă, salvezi replicile favorite (☆) și adaugi până la 500 de replici ale bunicii tale.</p></div>
+          <div class="card"><h3 data-i="f8t">Ritm pe placul tău</h3><p data-i="f8">Alegi ritmul, oricare colț, închiderea automată, site-urile pe mut sau o ascunzi instant cu Alt+Shift+B.</p></div>
         </div>
       </div>
     </section>
@@ -403,7 +403,7 @@
     // Gol = butonul arată „În curând”. Chrome dă adresa la prima încărcare (draft), Firefox la trimitere.
     const STORE = {
       chrome: '',  // ex. https://chromewebstore.google.com/detail/<id>
-      firefox: '', // ex. https://addons.mozilla.org/firefox/addon/bunica-online/
+      firefox: 'https://addons.mozilla.org/firefox/addon/bunica-online/',
     };
     const SITE = 'https://horobeanu.github.io/bunica-online/';
     // pagina de cumpărare Bunica Plus (Gumroad); gol = „În curând”
@@ -426,9 +426,9 @@
         f3t: 'Replica zilei', f3: 'Câte o poveste pentru fiecare zi din an, plus Crăciunul, Paștele, Mărțișorul, 1 Decembrie și o urare de ziua ta.',
         f4t: 'Raportul săptămânii', f4: 'Vineri seara îți dă notă pe săptămână: filmulețe, nopți pierdute, pauze făcute. Îl poți salva ca imagine, la fel ca orice replică.',
         f5t: 'Butonul care fuge', f5: 'Din când în când, un buton „Cumpără” se lasă greu prins. Niciodată pe site-uri de bănci, plăți sau login.',
-        f6t: 'Pauze & Modul Focus', f6: 'Focus 25 min tace cât lucrezi și te atenționează pe distrageri. Iar după aproape o oră, pauzele sănătoase te trimit la apă.',
-        f7t: 'Te știe pe nume', f7: 'Îi spui cum te cheamă și când e ziua ta. Sau sari peste și rămâi „puiule”.',
-        f8t: 'Ritm pe placul tău', f8: 'Alegi ritmul (de la liniștită la non-stop, de 2× mai des), oricare colț, închiderea automată sau liniștea pe un anumit site.',
+        f6t: 'Pauze & Modul Focus', f6: 'Focus flexibil (15 / 25 / 45 min) tace cât lucrezi și te atenționează pe distrageri. Iar pauzele sănătoase te trimit la apă.',
+        f7t: 'Te știe și e a ta', f7: 'Îi spui cum te cheamă, salvezi replicile favorite (☆) și adaugi până la 500 de replici ale bunicii tale.',
+        f8t: 'Ritm pe placul tău', f8: 'Alegi ritmul, oricare colț, închiderea automată, site-urile pe mut sau o ascunzi instant cu Alt+Shift+B.',
         opt: 'opțional',
         privTitle: 'Ce află bunica despre tine?', privSub: 'În varianta gratuită, nimic nu pleacă de pe calculatorul tău. Bunica e bârfitoare, dar nu povestește nimănui.',
         p1: 'Fără servere, fără conturi, fără reclame, fără statistici.', p2: 'Setările, numele și contoarele pentru raport stau în browserul tău.',
@@ -463,9 +463,9 @@
         f3t: 'On this day', f3: 'A little story for every day of the year, plus the holidays, Thanksgiving and the Fourth included, and a birthday wish.',
         f4t: 'Weekly report', f4: 'Friday evening she grades your week: videos, late nights, breaks taken. Save the card as an image, or any individual line too.',
         f5t: 'The runaway button', f5: 'Now and then a “Buy” button plays hard to get. Never on banking, payment or login sites.',
-        f6t: 'Breaks & Focus mode', f6: '25-minute Focus keeps her quiet while you work and nudges you off distractions. Healthy breaks remind you to stretch and sip water.',
-        f7t: 'Knows your name', f7: 'Tell her your name and birthday. Or skip it and stay “sweetheart.”',
-        f8t: 'At your own pace', f8: 'One pace dial (from quiet to non-stop, 2× as often), any screen corner, optional auto-close, or quick site muting.',
+        f6t: 'Breaks & Focus mode', f6: 'Flexible Focus (15 / 25 / 45 min) keeps her quiet while you work and nudges you off distractions. Healthy breaks remind you to stretch and hydrate.',
+        f7t: 'Truly yours', f7: 'Tell her your name and birthday, bookmark favorite lines (☆), and add up to 500 of your own grandma lines locally.',
+        f8t: 'At your own pace', f8: 'Pick any pace (including sleepy mode after 1 AM), any corner, muted-sites control, or instant Alt+Shift+B hide before screen-sharing.',
         opt: 'optional',
         privTitle: 'What does Grandma know about you?', privSub: 'In the free version, nothing ever leaves your computer. Grandma loves gossip, but she keeps yours to herself.',
         p1: 'No servers, no accounts, no ads, no analytics.', p2: 'Settings, your name and the report counters stay in your browser.',
